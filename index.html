@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Finding Path - An interactive McMaster-Carr inspired single-page workspace for drag analysis, dilution ratios, spray calibrations, and electric matrices.">
+  <title>The Finding Path // Diagnostic Terminal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header Branding -->
+    <header>
+      <h1>The Finding <span>Path</span></h1>
+      <span class="subtitle">SYSTEM WORKSPACE v2.1</span>
+    </header>
+
+    <!-- McMaster Grid Layout -->
+    <div class="app-layout">
+      
+      <!-- Left Sidebar Menu -->
+      <aside class="sidebar">
+        
+        <!-- System Tools Tree -->
+        <nav class="nav-section">
+          <div class="nav-header">System Tools</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" id="nav-drag" onclick="loadStage('calculator', 'stage-calc-drag')">
+                <span>🏎️ Aerodynamic Drag Speed</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-trip" onclick="loadStage('calculator', 'stage-calc-trip')">
+                <span>⏱️ Trip Speed / Time / Distance</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-fuel" onclick="loadStage('calculator', 'stage-calc-fuel')">
+                <span>⛽ Fuel Consumption Matrix</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-cost" onclick="loadStage('calculator', 'stage-calc-cost')">
+                <span>📦 Item Material Cost Splitter</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-dilution" onclick="loadStage('calculator', 'stage-calc-dilution')">
+                <span>🧪 Chemical Dilution Mixer</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-spray" onclick="loadStage('calculator', 'stage-calc-spray')">
+                <span>💦 PIR Spray Application Rate</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-elec" onclick="loadStage('calculator', 'stage-calc-elec')">
+                <span>⚡ Electrical Matrix (VAR = W)</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Logs Tree -->
+        <nav class="nav-section">
+          <div class="nav-header">Logs &amp; Deep Dives</div>
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" id="nav-log-hello" onclick="loadStage('log', 'stage-log-hello')">
+                <span>[⏳] Log 00: Hello World (2021)</span>
+                <span class="nav-date">11/21</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-drag" onclick="loadStage('log', 'stage-log-drag')">
+                <span>[🏎️] Log 01: Aerodynamic Drag Architecture</span>
+                <span class="nav-date">05/18</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-biology" onclick="loadStage('log', 'stage-log-biology')">
+                <span>[🍎] Log 02: Biological Logistics &amp; Serving Arrays</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-nutrient" onclick="loadStage('log', 'stage-log-nutrient')">
+                <span>[🔬] Log 03: Nutrient Sourcing Index</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-solar" onclick="loadStage('log', 'stage-log-solar')">
+                <span>[☀️] Log 04: Macro Grid &amp; Solar Footprints</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-drivetrain" onclick="loadStage('log', 'stage-log-drivetrain')">
+                <span>[🔌] Log 05: Drivetrain Lifecycle Thermodynamics</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-ev" onclick="loadStage('log', 'stage-log-ev')">
+                <span>[🔋] Log 06: The Age of Electric Vehicles</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" id="nav-log-manufacturing" onclick="loadStage('log', 'stage-log-manufacturing')">
+                <span>[🏭] Log 07: The Future of Mass Manufacturing</span>
+                <span class="nav-date">05/20</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+      </aside>
+
+      <!-- Right Stage Viewport -->
+      <main class="stage">
+        
+        <!-- Stage controls (Active Reset Button) -->
+        <div class="stage-control-bar" id="stage-control-bar" style="display: none;">
+          <button class="reset-btn" id="reset-btn">[← Reset View]</button>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">WORKSPACE://ACTIVE</span>
+        </div>
+
+        <!-- STAGE SECTION: Default About -->
+        <div class="stage-section" id="stage-about">
+          <h2 class="profile-title">SYSTEM LEDGER &amp; ANALYSIS FRAMEWORKS</h2>
+          <p class="profile-body">
+            A professional driver by trade, an analyst by obsession. 90% of what I do is the invisible work: tracking the data, running the calculations, and building the logic frameworks before turning a single key or mixing a single chemical. This space is a running ledger of my learning curve—modular tools built to strip away the noise and calculate the direct path forward.
+          </p>
+          <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0.5rem 0;">
+          <p class="profile-body" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.25rem;">
+            ACTIVE RESEARCH DOMAINS &amp; TRACKING LOGS:
+          </p>
+          <ul class="profile-body" style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; padding-left: 0;">
+            <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem;">
+              <strong style="color: var(--accent-color); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em;">[MECHANICAL ENGINEERING]</strong> Aerodynamic drag physics, vehicle powertrain mechanics, and in-wheel hubless motor efficiency boundaries.
+            </li>
+            <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem;">
+              <strong style="color: var(--accent-color); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em;">[SIMULATION &amp; TELEMETRY]</strong> Advanced physics modeling, racing simulator chassis tracking, and vehicle dynamics data analytics.
+            </li>
+            <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem;">
+              <strong style="color: var(--accent-color); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em;">[MARKET ANALYTICS]</strong> Algorithmic asset tracking, digital item supply-and-demand economics, and low-risk market portfolio optimization.
+            </li>
+            <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem;">
+              <strong style="color: var(--accent-color); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em;">[AUTOMATION LOGISTICS]</strong> Natural language development engines, data pipeline orchestration, and system logic modeling.
+            </li>
+          </ul>
+        </div>
+
+        <!-- STAGE SECTION: Drag Speed Calculator -->
+        <div class="stage-section" id="stage-calc-drag" style="display: none;">
+          <h2 class="profile-title">Aerodynamic Drag Speed Predictor</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="drag-hp">Engine Power (HP)</label>
+                <input type="number" id="drag-hp" min="0.1" step="any" placeholder="e.g. 300" required>
+              </div>
+              <div class="form-group">
+                <label for="drag-density">Air Density (kg/m³)</label>
+                <input type="number" id="drag-density" min="0.001" step="any" value="1.225" required>
+              </div>
+            </div>
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="drag-cd">Drag Coeff (Cd)</label>
+                <input type="number" id="drag-cd" min="0.01" step="any" value="0.30" required>
+              </div>
+              <div class="form-group">
+                <label for="drag-area">Frontal Area (m²)</label>
+                <input type="number" id="drag-area" min="0.01" step="any" value="2.00" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="drag-drivetrain">Drivetrain Configuration</label>
+              <select id="drag-drivetrain">
+                <option value="0.15">Front-Wheel Drive (15% Loss)</option>
+                <option value="0.18" selected>Rear-Wheel Drive (18% Loss)</option>
+                <option value="0.22">All-Wheel Drive (22% Loss)</option>
+                <option value="0.00">Direct Drive / Electric (0% Loss)</option>
+              </select>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Estimated Top Speed:</span>
+            <span class="status-value" id="drag-status-val">
+              <span class="status-waiting">Awaiting input...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Trip Speed / Time / Distance -->
+        <div class="stage-section" id="stage-calc-trip" style="display: none;">
+          <h2 class="profile-title">Trip Speed / Time / Distance Solver</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="trip-distance">Distance (km)</label>
+                <input type="number" id="trip-distance" min="0.001" step="any" placeholder="Enter distance">
+              </div>
+              <div class="form-group">
+                <label for="trip-time">Time (hours)</label>
+                <input type="number" id="trip-time" min="0.001" step="any" placeholder="Enter time">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="trip-speed">Speed (km/h)</label>
+              <input type="number" id="trip-speed" min="0.001" step="any" placeholder="Enter speed">
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Trip Status:</span>
+            <span class="status-value" id="trip-status-val">
+              <span class="status-waiting">Awaiting input (need 2)...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Fuel Consumption Matrix -->
+        <div class="stage-section" id="stage-calc-fuel" style="display: none;">
+          <h2 class="profile-title">Fuel Consumption Matrix Converter</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="fuel-l100">Fuel Consumption (L/100km)</label>
+                <input type="number" id="fuel-l100" min="0.001" step="any" placeholder="Enter L/100km">
+              </div>
+              <div class="form-group">
+                <label for="fuel-mpg">Fuel Economy (MPG)</label>
+                <input type="number" id="fuel-mpg" min="0.001" step="any" placeholder="Enter MPG">
+              </div>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Conversion Status:</span>
+            <span class="status-value" id="fuel-status-val">
+              <span class="status-waiting">Awaiting input...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Item Material Cost Splitter -->
+        <div class="stage-section" id="stage-calc-cost" style="display: none;">
+          <h2 class="profile-title">Item Material Cost Splitter</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="cost-a">Material Cost A ($)</label>
+                <input type="number" id="cost-a" min="0.0001" step="any" placeholder="e.g. 50.00">
+              </div>
+              <div class="form-group">
+                <label for="cost-b">Material Cost B ($ or Ratio)</label>
+                <input type="number" id="cost-b" min="0.0001" step="any" placeholder="e.g. 1.20">
+              </div>
+            </div>
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="cost-op">Operator Toggle</label>
+                <select id="cost-op">
+                  <option value="multiply">Multiply (A × B)</option>
+                  <option value="divide">Divide (A ÷ B)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cost-qty">Quantity Modifier</label>
+                <input type="number" id="cost-qty" min="1" step="1" value="1" placeholder="Quantity">
+              </div>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Final Unit Cost:</span>
+            <span class="status-value" id="cost-status-val">
+              <span class="status-waiting">Awaiting input...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Chemical Dilution Mixer -->
+        <div class="stage-section" id="stage-calc-dilution" style="display: none;">
+          <h2 class="profile-title">Chemical Dilution Ratio Mixer</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="dilution-ratio">Ratio (1 : X - Water Parts)</label>
+                <input type="number" id="dilution-ratio" min="0.1" step="any" placeholder="e.g. 50" required>
+              </div>
+              <div class="form-group">
+                <label for="dilution-volume">Total Desired Volume (Units)</label>
+                <input type="number" id="dilution-volume" min="0.1" step="any" placeholder="e.g. 128" required>
+              </div>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Mix Breakdown:</span>
+            <span class="status-value" id="dilution-status-val">
+              <span class="status-waiting">Awaiting input...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: PIR Spray Calculator -->
+        <div class="stage-section" id="stage-calc-spray" style="display: none;">
+          <h2 class="profile-title">PIR Spray Application Rate</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="spray-flow">Nozzle Flow (GPM)</label>
+                <input type="number" id="spray-flow" min="0.001" step="any" placeholder="e.g. 0.40" required>
+              </div>
+              <div class="form-group">
+                <label for="spray-speed">Travel Speed (MPH)</label>
+                <input type="number" id="spray-speed" min="0.1" step="any" placeholder="e.g. 10.0" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="spray-width">Nozzle Spacing / Spray Width (Inches)</label>
+              <input type="number" id="spray-width" min="1" step="any" placeholder="e.g. 20" required>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Application Rate:</span>
+            <span class="status-value" id="spray-status-val">
+              <span class="status-waiting">Awaiting input...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Electrical Matrix -->
+        <div class="stage-section" id="stage-calc-elec" style="display: none;">
+          <h2 class="profile-title">Electrical Matrix (Ohm's Law Solver)</h2>
+          <form class="tool-form" onsubmit="return false;">
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="elec-voltage">Voltage (V - Volts)</label>
+                <input type="number" id="elec-voltage" min="0.001" step="any" placeholder="Enter V">
+              </div>
+              <div class="form-group">
+                <label for="elec-current">Current (I - Amperes)</label>
+                <input type="number" id="elec-current" min="0.001" step="any" placeholder="Enter I">
+              </div>
+            </div>
+            <div class="form-row-2col">
+              <div class="form-group">
+                <label for="elec-resistance">Resistance (R - Ohms)</label>
+                <input type="number" id="elec-resistance" min="0.001" step="any" placeholder="Enter Ω">
+              </div>
+              <div class="form-group">
+                <label for="elec-power">Power (P - Watts)</label>
+                <input type="number" id="elec-power" min="0.001" step="any" placeholder="Enter W">
+              </div>
+            </div>
+          </form>
+          <div class="calculator-status">
+            <span class="status-label">Matrix Status:</span>
+            <span class="status-value" id="elec-status-val">
+              <span class="status-waiting">Awaiting input (need 2)...</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- STAGE SECTION: Log 00 -->
+        <article class="stage-section" id="stage-log-hello" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 00 // GENESIS ENTRY</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+            <hr style="border-color: #222;">
+            <p style="font-style: italic; color: var(--text-muted); line-height: 1.6; font-size: 1.05rem;">
+              "Hello World! This marks the creation of my website on 22/11/2021 and it might just be a very long journey. 
+The entire purpose of this website is so I can record, document and show all my findings across my time on this earth in hopes that one-day someone might read this and have it make their life slightly more efficient. For the best experience possible remember everyone is human including me and that my mistakes will be just as dumb as I am.. Thanks for stopping by and we will see you on one of my blog posts! :)"
+            </p>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 01 -->
+        <article class="stage-section" id="stage-log-drag" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 01 // AERODYNAMIC DRAG ARCHITECTURE</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+
+            <p>When reverse-engineering a vehicle's maximum velocity, most textbooks give you a sprawling cubic equation. To strip away the noise, I broke the classic aerodynamic power formula down into two distinct, manageable metric components: <strong>The Air Drag Factor (DCA)</strong> and <strong>The True Watt Engine Output</strong>.</p>
+
+            <hr style="border-color: #222;">
+
+            <h4>1. Isolating the Atmosphere: The DCA Factor</h4>
+            <p>The resistance an object faces traveling through space depends on three environmental and physical variables. I multiply these together to create a singular atmospheric resistance number, which I coin <strong>DCA</strong>:</p>
+            <ul>
+              <li><strong>D (Air Density):</strong> The thickness of the air the car is cutting through (Standard sea-level density is 1.225 kg/m³).</li>
+              <li><strong>C (Coefficient of Drag):</strong> The aerodynamic efficiency shape profile of the chassis (the percentage of the area that the air actually interacts with as a drag component).</li>
+              <li><strong>A (Frontal Area):</strong> The physical footprint the vehicle exposes to the air, measured in square meters (m²).</li>
+            </ul>
+            <p><em>Formula: DCA = Density × Cd × Frontal Area</em></p>
+
+            <h4>2. Preparing the Engine: Energy in Watts</h4>
+            <p>Physics formulas ignore Kilowatts and Horsepower. To make the math functional, we must scale the engine's mechanical output to raw Watts (W):</p>
+            <ul>
+              <li>If starting from kW: kW × 1000 = Watts</li>
+              <li>If starting from HP: HP × 746 = Watts</li>
+            </ul>
+            <p>Once we have our total Watts, we multiply that number by 2. This mathematical scalar is required to reverse and cancel out the 0.5 constant found in the original kinetic fluid equation.</p>
+            <p><em>Formula: Scaled Power = (HP × 746) × 2</em></p>
+
+            <h4>3. The Resolution: Cube Roots & Vector Speed</h4>
+            <p>Because aerodynamic resistance scales cubically with velocity, finding the terminal velocity requires reducing both components via a Cube Root before dividing them. In a spreadsheet or script, this is executed by raising each component to the power of 1/3:</p>
+            <ol>
+              <li>Find the cube root of the Scaled Power.</li>
+              <li>Find the cube root of the DCA factor.</li>
+              <li>Divide the Power root by the DCA root.</li>
+            </ol>
+            <p>This outputs the precise maximum velocity in Meters per Second (m/s):<br><strong>v (m/s) = CubeRoot(Scaled Power) / CubeRoot(DCA)</strong></p>
+
+            <h4>4. Dashboard Conversion</h4>
+            <p>To translate this scientific velocity vector into a human-readable format for the cluster, we apply the final multipliers:</p>
+            <ul>
+              <li>For Kilometers per Hour: m/s × 3.6 = km/h</li>
+              <li>For Miles per Hour: m/s × 2.237 = mph</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 02 -->
+        <article class="stage-section" id="stage-log-biology" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 02 // BIOLOGICAL LOGISTICS &amp; SERVING ARRAYS</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+            <hr style="border-color: #222;">
+            <p>
+              I like simple numbers. The problem with standard nutritional advice is that it is buried under a mountain of complex jargon, corporate marketing, and confusing percentages. If you break human fuel down into raw logistics, your body requires specific base materials every single day to stay optimized.
+            </p>
+            <p style="font-style: italic; color: var(--text-muted); margin-bottom: 1rem;">
+              System Note: The following baseline targets were calculated using the official early-2020 Nutrient Reference Values (NRVs) published by the Australian Government (NHMRC) for adult male metabolic profiles. This is the streamlined daily target matrix, completely stripped of the noise.
+            </p>
+            
+            <h4>Daily Serving Target Matrix (Servings/Day):</h4>
+            <ul>
+              <li><strong>Vegetables &amp; Legumes/Beans:</strong> 6.0 standard servings</li>
+              <li><strong>Grain (Cereal) Foods:</strong> 6.0 standard servings</li>
+              <li><strong>Lean Meat, Poultry, Fish, Eggs, Tofu, Nuts:</strong> 3.0 standard servings</li>
+              <li><strong>Milk, Yoghurt, Cheese (Dairy/Alternatives):</strong> 2.5 standard servings</li>
+              <li><strong>Fruit:</strong> 2.0 standard servings</li>
+              <li><strong>Fats, Oils, &amp; Spreads:</strong> ~2.5 combined servings</li>
+            </ul>
+
+            <h4>Raw Daily Nutrient Targets:</h4>
+            <ul>
+              <li><strong>Total Protein:</strong> 64 g / day</li>
+              <li><strong>Total Liquids:</strong> 2.3 L / day (All hydration sources combined)</li>
+              <li><strong>Dietary Fibre:</strong> 30 g / day</li>
+              <li><strong>Water-Soluble Vitamins:</strong> Vitamin A: 900 μg/day | Thiamin (B1): 1.2 mg/day | Riboflavin (B2): 1.3 mg/day | Niacin (B3): 16 mg/day | Vitamin B6: 1.3 mg/day | Folate: 400 μg/day | Vitamin B12: 2.4 μg/day | Vitamin C: 45 mg/day</li>
+              <li><strong>Minerals &amp; Salts:</strong> Calcium: 1000 mg/day | Magnesium: 400 mg/day | Potassium: 3800 mg/day | Iron: 8 mg/day | Zinc: 14 mg/day | Iodine: 150 μg/day | Sodium: 460 - 920 mg/day</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 03 -->
+        <article class="stage-section" id="stage-log-nutrient" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 03 // PHYSICAL PRODUCT SOURCE TO NUTRIENT INDEX</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+            <hr style="border-color: #222;">
+            <p>
+              When you need a specific raw material to fix a deficit in a system, you don't guess—you grab the correct tool. The human body is exactly the same. If you are tracking down a specific nutrient or tracking a restriction (like managing sugar levels), this index maps raw food inputs directly to their dominant nutrient outputs.
+            </p>
+            
+            <ul>
+              <li><strong>Energy / Kilocalories / Carbs:</strong> Flour, corn oil, peanut oil, olive oil, peanuts, milk, russet potatoes, brown rice, eggs, pinto beans.</li>
+              <li><strong>Protein:</strong> Chicken breast, pork, lean meats, eggs, milk, yogurt, cheese, flour, peanuts, pinto beans, black beans.</li>
+              <li><strong>Dietary Fiber:</strong> Pinto beans, black beans, split peas, flour, russet potatoes.</li>
+              <li><strong>Cholesterol Node:</strong> Eggs are dense. Milk retains roughly 1/10th the cholesterol value baseline of an egg, making it a highly efficient alternate source.</li>
+              <li><strong>System Sugar Constraints:</strong> Cranberry juice, bananas, grapes, standard cereals, energy drinks.</li>
+              <li><strong>Water-Soluble B &amp; C Engines:</strong> Flour, milk, cereal, eggs, functional energy blends (Thiamin, Riboflavin, Niacin, B6, B12). For Vitamin C: Jalapeno peppers, kale, green/red cabbage, green bell peppers, oranges, tomatoes, pineapples, cranberry/vegetable juices.</li>
+              <li><strong>Fat-Soluble &amp; Trace Minerals (A, D, E, K, Zinc, Mg, Iron):</strong> Carrots, sweet potatoes, butternut squash, romaine lettuce, eggs, milk, cheese, pork, plant oils, peanuts, almonds, kale, parsley, spinach, collard greens, fortified cereals, flour, pinto/black beans, brown rice, russet potatoes.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 04 -->
+        <article class="stage-section" id="stage-log-solar" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 04 // MACRO GRID &amp; SOLAR FOOTPRINTS</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+            <hr style="border-color: #222;">
+            <p>
+              To offset 100% of standard annual electrical demands across the United States, the physical space requirement resolves to a flat thermodynamic metric: approximately 13,600,000 acres (or 21,250 square miles) of dedicated photovoltaic coverage.
+            </p>
+            <p>
+              To put this spatial matrix into perspective against existing industrial real estate: the fossil fuel sector currently holds active leases on approximately 40,223 square miles of public land via the US Bureau of Land Management. By displacing exactly 52% of that leased fossil fuel footprint with solar arrays, the country yields 100% structural power independence.
+            </p>
+            <p>
+              Furthermore, NREL data shows that decentralized residential and commercial rooftop solar infrastructure alone has the conservative capacity to generate 34% of national electricity requirements. By shifting that 34% burden to existing rooftops, the physical footprint needed for dedicated land arrays drops to under 15,000 square miles—less than 40% of the land area currently utilized by the oil and gas industry.
+            </p>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 05 -->
+        <article class="stage-section" id="stage-log-drivetrain" style="display: none;">
+          <div class="blog-body">
+            <h3>LOG 05 // DRIVETRAIN LIFECYCLE THERMODYNAMICS</h3>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien<br><strong>System State:</strong> Verified</p>
+            <hr style="border-color: #222;">
+            <p>
+              When tracking a resource from extraction to kinetic output, internal combustion engines (ICE) introduce intense thermal and mechanical efficiency bottlenecks compared to electric drivetrains. If we track a raw geological energy unit of crude oil (Baseline: 160,000 BTU) down two parallel lifecycle paths, the efficiency math resolves cleanly:
+            </p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">1. Petrochemical Combustion Pathway (ICE):</h4>
+            <ul style="list-style-type: none; padding-left: 0; margin-bottom: 1rem;">
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Crude Input: 160,000 BTU</li>
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Refining Stage [85% Efficient]: 136,000 BTU Petrol</li>
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Thermal/Mechanical Kinetic Conversion [20% Efficient]: 27,200 BTU Kinetic Energy</li>
+              <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem; margin-bottom: 0.25rem;"><strong>• Net Energy Recovery: 17% of total potential energy converted into physical forward momentum.</strong></li>
+            </ul>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">2. Electrical Powertrain Pathway (EV on a Fossil Grid):</h4>
+            <ul style="list-style-type: none; padding-left: 0; margin-bottom: 1.5rem;">
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Crude Input: 160,000 BTU</li>
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Fossil Fuel Power Plant Generation [~45% Thermodynamic Efficiency]: 72,000 BTU</li>
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• Grid Transmission [~95% Efficient]: 68,400 BTU Delivered</li>
+              <li style="border-left: 2px solid #333; padding-left: 0.75rem; margin-bottom: 0.25rem;">• EV Powertrain Battery-to-Wheel [~85% Efficient]: 58,140 BTU Kinetic Energy</li>
+              <li style="border-left: 2px solid var(--accent-color); padding-left: 0.75rem; margin-bottom: 0.25rem;"><strong>• Net Energy Recovery: 36% of total potential energy converted into physical forward momentum.</strong></li>
+            </ul>
+
+            <p><strong>The First-Principles Conclusion:</strong></p>
+            <p>
+              Even when factoring in the massive 55% thermal loss of burning fossil fuels at a centralized power plant, the math is undeniable. Running an electric vehicle powertrain is roughly 213% more efficient than utilizing a standard internal combustion engine off the exact same barrel of oil.
+            </p>
+            <p>
+              When you remove the fossil fuel power plant and replace it with direct solar/wind generation (bypassing the Carnot thermal limit entirely), the EV efficiency advantage scales exponentially.
+            </p>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 06 -->
+        <article class="stage-section" id="stage-log-ev" style="display: none;">
+          <div class="blog-body">
+            <h4>LOG 06 // THE AGE OF ELECTRIC VEHICLES</h4>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien</p>
+
+            <p>Let’s talk about the sheer absurdity of how a modern car actually works. If you look at the raw data without the lens of legacy marketing, the traditional auto industry is selling you a mechanical relic.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">1. THE CRASH PHYSICS MYTH</h4>
+            <p>For years, the media pushed a narrative that EVs were inherently dangerous. In reality, they are tank-tier outliers in structural safety. In a traditional gas car, you have a 400-pound iron engine block sitting directly in front of your lap. In a 60 mph head-on crash, that block does not compress—it acts as a battering ram. Legacy engineers literally have to design the chassis to force the engine to drop <em>underneath</em> the floorboard so it doesn’t crush your legs.</p>
+            <p>Because an EV removes that massive iron block completely, the entire front of the car becomes a giant, empty acoustic and kinetic buffer zone. Engineers use that blank space to build massive crumple zones that absorb kinetic energy long before it reaches the cabin. Furthermore, bolting a heavy, rigid battery pack into the floorpan creates an inescapable anchor. It drops the center of gravity so low that physically rolling the vehicle over in a standard side-impact becomes mathematically near-impossible.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">2. THE FIRE RATES ARE A STATISTICAL LIE</h4>
+            <p>If you watch the news, you’d think electric cars are spontaneously combusting every five minutes. Let's look at the actual government accident data per 100,000 cars sold:</p>
+            <ul>
+              <li><strong>Hybrid cars:</strong> ~3,475 fires</li>
+              <li><strong>Gas cars (ICE):</strong> ~1,530 fires</li>
+              <li><strong>Fully Electric cars (BEV):</strong> 25 fires</li>
+            </ul>
+            <p>An ordinary gas car is over 60 times more likely to burst into flames than an EV. Hybrids are the absolute worst of both worlds—they jam highly pressurized, volatile fuel lines right next to exhaust systems running at 800°C, and then pack high-voltage electronics right next to it. Meanwhile, modern EVs are sealed inside ballistic aluminum armor with localized, liquid glycol cooling loops. The media hypes the clicks, but the thermodynamic physics doesn't lie.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">3. THE MPGe MIRACLE & THE LUCID PROBLEM</h4>
+            <p>A standard modern EV like a Model Y pulls an incredible 125 MPGe (Miles Per Gallon Equivalent). It is an aerodynamic and drivetrain miracle. In the entire global automotive market, practically the only company beating that raw efficiency is Lucid. But here is the brutal reality of manufacturing scale: Lucid loses hundreds of thousands of dollars on almost every vehicle they sell. Anyone can hand-build a hyper-efficient science experiment if they are willing to burn through billions in venture capital. Engineering a 125 MPGe vehicle that can be mass-produced profitably by the millions is the actual engineering flex. Scale is the only metric that matters.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">4. THE SMARTPHONE ON WHEELS & THE DEALERSHIP EXEMPTION</h4>
+            <p>A legacy car does not have a brain. It is a Frankenstein monster of 70 to 100 separate, decentralized computer chips (ECUs) sourced from dozens of different random suppliers. One company makes the braking chip, another makes the window motor chip. They communicate over a slow, heavy spaghetti network of copper wiring, and they barely talk to each other.</p>
+            <p>A modern EV uses a centralized Software-Defined Vehicle (SDV) architecture. It has a single, central, dual-node AI supercomputer that runs the entire car natively. Because of this, over 99% of manufacturer safety 'recalls' are a semantic joke—they are just silent, Over-The-Air (OTA) software updates pushed over Wi-Fi while you sleep. You wake up, and your car is safer than it was when you went to bed, requiring zero effort from you. The days of taking a day off work to sit in a dealership waiting room are dead.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">5. THE CARBON OFFSET REALITY</h4>
+            <p>The final hater talking point is the 'long tailpipe' myth—the idea that mining lithium makes EVs dirtier than gas cars. Yes, there is a manufacturing carbon debt. But because an EV's drivetrain is so thermodynamically efficient, it pays off that debt in about 3 to 4 years of driving. As the electrical grid gets greener, the car gets cleaner. In 2024 alone, consumer EV fleets avoided releasing over 32 million metric tons of CO2e into the atmosphere. It is the equivalent of deleting billions of gallons of premium gasoline.</p>
+          </div>
+        </article>
+
+        <!-- STAGE SECTION: Log 07 -->
+        <article class="stage-section" id="stage-log-manufacturing" style="display: none;">
+          <div class="blog-body">
+            <h4>LOG 07 // THE FUTURE OF MASS MANUFACTURING</h4>
+            <p><strong>Author:</strong> Ryan Sebastian O'Brien</p>
+
+            <p>The real miracle of modern technology isn't just the car you drive—it's the machine that builds the machine. Traditional automotive manufacturing is incredibly sloppy, heavily wasteful, and painfully slow. The future of making things is about stripping out every single unnecessary step from first principles.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">1. MEGAPRESSES AND DEMATERIALIZATION</h4>
+            <p>To build the rear frame of a normal car, legacy factories stamp out roughly 70 separate pieces of sheet metal. They then use hundreds of robots to glue, rivet, and spot-weld them all together. It creates massive room for error, takes up a ton of factory space, and wastes material.</p>
+            <p>The modern playbook deletes all of that using a machine called a Giga Press. Applying up to 9,000 tons of clamping force, it takes molten aluminum, injects it into a mold in milliseconds, and instantly spits out one solid, perfect monolithic piece of the car's framework. It deletes 70+ parts instantly, shrinks the body shop footprint by 30%, and every single piece of excess aluminum scrap is instantly melted back down on-site in a completely circular loop.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">2. INDUSTRIAL ORIGAMI AND THE STEEL WASTE CRISIS</h4>
+            <p>Look at how legacy auto handles standard steel. Even in 2025, traditional stamping presses punch out curved car doors from flat steel rolls. Because stamping complex curves creates massive off-cuts, their material utilization rates frequently fall below 50%—and sometimes below 40%. More than half of the steel they buy becomes literal scrap that has to be hauled away.</p>
+            <p>By utilizing a 48-volt architecture (which slashed wiring weight by 73% down to just 18kg) and a folded stainless steel exoskeleton for the Cybertruck, Tesla pushed material utilization up to roughly 80%. They stopped stamping complex curves and started scoring and folding straight lines like industrial origami. It fundamentally breaks the traditional supply chain waste model.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">3. HYDROLOGICAL ABSURDITY (THE TOYOTA PROBLEM)</h4>
+            <p>Automotive paint shops are absolute water hogs. To put this in perspective: building an average Toyota Camry requires about 3,500 liters (3.5 cubic meters) of fresh water. A Toyota RAV4 requires nearly 4,000 liters.</p>
+            <p>By engineering intense closed-loop water treatment recycling directly into the localized paint systems, a modern Gigafactory building a Tesla Model Y uses just 1,800 liters (1.8 cubic meters) of water. That means legacy auto's most 'legendary' and reliable manufacturer requires more than double the water to build an equivalent-sized crossover. When you scale that efficiency to millions of cars a year, you are talking about saving entire municipal reservoirs.</p>
+
+            <h4 style="margin-top: 1rem; margin-bottom: 0.5rem; color: var(--accent-color);">4. RECONSTRUCTING WORKER ERGONOMICS</h4>
+            <p>Legacy auto plants are notorious for destroying workers' bodies. They rely on repetitive, awkward overhead manual labor, causing chronic strain injuries. The traditional automotive Total Recordable Incident Rate (TRIR) hovers between 4.7 and 6.2.</p>
+            <p>Modern factory design treats human mechanics with the same optimization as machine logistics. They use automated heavy lifters and rotators that turn the massive vehicle frame upside down or completely sideways. The line worker never reaches over their head; they are always standing perfectly upright, working at chest level. This obsession with ergonomics drove Tesla's global TRIR down to 2.51—drastically safer than the industry standard.</p>
+
+            <p>The bottom line is simple: the EV revolution isn't just a battery replacing a gas tank. It is a total, first-principles reconstruction of human industrial capability.</p>
+          </div>
+        </article>
+
+      </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>THE FINDING PATH &copy; 2026. CLIENT-SIDE ANALYSIS FRAMEWORKS.</p>
+    </footer>
+  </div>
+
+  <script src="tools.js"></script>
+</body>
+</html>
